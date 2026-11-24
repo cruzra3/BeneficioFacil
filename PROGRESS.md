@@ -41,17 +41,22 @@ Pruebas previstas
 
 --------------------------------------------------
 
-## Tarea 3. Formulario de búsqueda — pendiente
+## Tarea 3. Formulario de búsqueda — completada
 
-**Plan de trabajo.** Añadir un formulario para indicar edad, ubicación y situación económica general.
+**Plan de trabajo.** Añadir en `app.py` un formulario de Streamlit debajo del catálogo. Pedir la edad en años cumplidos como número entero igual o mayor que cero, la ubicación (Puerto Rico, un estado de EE. UU. o Washington D. C., otro territorio de EE. UU., o fuera de EE. UU.) y la situación económica general (me alcanza para cubrir gastos básicos, me cuesta cubrirlos, o prefiero no responder). Dejar los campos sin selección inicial. Al pulsar «Buscar beneficios», señalar los campos incompletos o inválidos y confirmar en pantalla cuando los datos sean válidos. Los datos se usarán en la sesión y la comparación con los requisitos se hará en la tarea 4.
 
-**Plan de pruebas.** Comprobar que el formulario acepta datos válidos y muestra mensajes claros si faltan datos requeridos o algún valor es inválido.
+**Plan de pruebas.**
 
-**Cambios realizados.** Ninguno.
+1. Comprobar la sintaxis de `app.py` y verificar con `AppTest` que se mantienen el encabezado y las tres fichas del catálogo.
+2. Enviar el formulario con una edad entera válida, una ubicación y una situación económica. Verificar que aparece la confirmación, también al elegir «Prefiero no responder».
+3. Enviar el formulario vacío y luego con un solo campo sin completar. Verificar que el mensaje identifica cada campo pendiente. Comprobar que se aceptan cero años y que se rechazan edades negativas o decimales.
+4. Abrir la app en el navegador y comprobar que se puede completar y enviar el formulario en una ventana estrecha.
 
-**Resultados de pruebas.** Pendientes.
+**Cambios realizados.** El usuario aprobó el plan el 24 de noviembre de 2026. Se añadió el formulario en `app.py`. A petición del usuario, se movió justo antes del encabezado del catálogo. La edad se pide en un campo de texto para que la app pueda explicar por qué una entrada negativa o decimal es inválida. Las dos listas empiezan sin selección. La app guarda los datos válidos en la sesión de Streamlit y elimina los datos del envío anterior si se vuelve a enviar el formulario con errores.
 
-**Pendientes.** Definir los campos y sus opciones al preparar esta tarea.
+**Resultados de pruebas.** Pasó `py_compile`. `AppTest` verificó el título, las tres fichas, los campos inicialmente vacíos, los envíos válidos (incluidos cero años y «Prefiero no responder»), los mensajes para cada campo vacío y el rechazo de edades negativas, decimales, con letras o con demasiados dígitos. También confirmó que un envío inválido elimina los datos guardados del envío anterior. Tras mover el formulario, otra prueba con `AppTest` confirmó el orden de los encabezados, la presencia de las tres fichas y el envío válido. El 24 de noviembre de 2026, el usuario confirmó que realizó las pruebas manuales de la tarea y que el formulario funciona correctamente.
+
+**Pendientes.** Ninguno para esta tarea.
 
 --------------------------------------------------
 
