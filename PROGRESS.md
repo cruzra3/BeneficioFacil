@@ -22,17 +22,22 @@ Pruebas previstas
 
 --------------------------------------------------
 
-## Tarea 2. Catálogo de beneficios — pendiente
+## Tarea 2. Catálogo de beneficios — completada
 
-**Plan de trabajo.** Organizar en SQLite un catálogo inicial a partir de fuentes oficiales. Registrar la fuente de cada programa.
+**Plan de trabajo.** Crear `catalogo.py` con un catálogo inicial en SQLite usando el módulo `sqlite3` de Python. Proponer tres programas de áreas como alimentación, medicamentos y jubilación. Verificar cada uno en la página de la agencia responsable y guardar su nombre, categoría, descripción breve en español y enlace oficial. Indicar el alcance geográfico si la fuente lo aclara. En `app.py`, mostrar los programas y sus enlaces debajo de la pantalla inicial. Usar una base en memoria para este catálogo inicial.
 
-**Plan de pruebas.** Comprobar que la app puede leer el catálogo y que cada programa muestra su enlace oficial.
+**Plan de pruebas.**
 
-**Cambios realizados.** Ninguno.
+1. Comprobar la sintaxis de `catalogo.py` y `app.py`.
+2. Cargar el catálogo dos veces y verificar que ambas lecturas devuelven los mismos tres programas, sin duplicados, con los campos requeridos.
+3. Abrir cada fuente oficial y comprobar que respalda el nombre, la descripción y cualquier alcance geográfico indicado.
+4. Ejecutar la app y comprobar que se conserva el encabezado inicial y aparecen los tres programas con enlaces que se pueden abrir.
 
-**Resultados de pruebas.** Pendientes.
+**Cambios realizados.** El usuario aprobó el plan el 24 de noviembre de 2026. Se creó `catalogo.py` para cargar en SQLite en memoria el PAN de Puerto Rico, la Ayuda Adicional de Medicare y los beneficios por jubilación del Seguro Social. `app.py` muestra las fichas y sus enlaces oficiales debajo de la introducción. La ficha de Medicare muestra los territorios excluidos, incluido Puerto Rico. La fuente de jubilación consultada describe el beneficio sin delimitar su alcance geográfico, por lo que se dejó ese campo vacío.
 
-**Pendientes.** Definir los programas iniciales al preparar esta tarea.
+**Resultados de pruebas.** Pasó la comprobación de sintaxis de ambos archivos con `py_compile`. Dos lecturas de SQLite devolvieron los mismos tres programas sin duplicados y con los campos obligatorios. Se abrieron y contrastaron las fuentes oficiales de [ADSEF](https://serviciosenlinea.adsef.pr.gov/programas/programa-asistencia-nutricional-pan), [Medicare](https://es.medicare.gov/basics/costs/help/drug-costs) y la [Administración del Seguro Social](https://www.ssa.gov/es/retirement). La prueba automatizada de Streamlit (`AppTest`) confirmó el título y la introducción, las tres fichas con sus categorías y descripciones, los alcances registrados y los tres enlaces, sin excepciones de la app. El 24 de noviembre de 2026, el usuario confirmó que pasó la prueba manual en el navegador y pidió los comandos para el commit.
+
+**Pendientes.** Ninguno para esta tarea.
 
 --------------------------------------------------
 

@@ -52,6 +52,7 @@ usuario antes de cambiar el alcance.
 Una lista de beneficios que podrían corresponderle, documentos necesarios, enlaces oficiales y requisitos pendientes de verificar.
 6. Funciones adicionales: Incorporar bases de datos, cuentas de usuario, servicios externos u otras herramientas únicamente cuando el proyecto lo requiera.
 7. Mercado: Jubilados, cuidadores y organizaciones de servicios sociales. Se podrían crear versiones específicas para Puerto Rico.
+8. Usuarios: cuando se usa un archivo de usuarios con contraseñas, los campos usuario, y nombre completo de usuario seran minimo 3 caracteres, y el campo de contraseña sera minimo de 8 caracteres.
 
 ## 3. Seguridad, fidelidad y límites de la información 
 
