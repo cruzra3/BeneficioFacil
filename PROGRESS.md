@@ -60,17 +60,43 @@ Pruebas previstas
 
 --------------------------------------------------
 
-## Tarea 4. Comparación con los requisitos — pendiente
+## Tarea 4. Comparación con los requisitos — completada
 
-**Plan de trabajo.** Comparar los datos del formulario con los requisitos publicados y distinguir qué condiciones quedan por verificar.
+**Plan de trabajo.** Revisar las fuentes oficiales de los tres programas del catálogo y documentar qué requisitos se pueden comprobar con el formulario. Crear `requisitos.py` con una función que reciba los datos de búsqueda y devuelva, para cada programa, las condiciones que coinciden, las que no coinciden y las que quedan por verificar, junto con el motivo y la fuente oficial. Conectar la función en `app.py` después de un envío válido. Usar la ubicación para evaluar el alcance del PAN y de la Ayuda Adicional de Medicare cuando la opción seleccionada permita hacerlo, y usar la edad para revisar el requisito de jubilación que respalde la fuente oficial. Dejar por verificar los ingresos, los recursos, la cobertura de Medicare y el historial laboral cuando corresponda. Añadir en `app.py` una tabla de solo lectura por programa debajo del formulario, con la condición, el estado, el motivo y un enlace a la fuente oficial. Así se pueden verificar las comparaciones desde el navegador. Organizar `app.py` en dos pestañas de Streamlit, con el catálogo en la primera y la búsqueda y comparación en la segunda. El título y la introducción serán comunes.
 
-**Plan de pruebas.** Ejecutar casos con requisitos que coinciden, requisitos que no coinciden y datos insuficientes. Confirmar el resultado esperado en cada caso.
+**Plan de pruebas.**
 
-**Cambios realizados.** Ninguno.
 
-**Resultados de pruebas.** Pendientes.
+1. x**Abre la app.** Si ya está abierta, recarga la página. Si está apagada, abre una terminal en `BeneficioFacil`, ejecuta `source .venv/bin/activate` y luego `python -m streamlit run app.py`. Abre la dirección que aparece junto a `Local URL`. Haz las demás pruebas en el navegador.
+2. x**Revisa el catálogo.** Comprueba que **Catálogo de beneficios** sea la primera pestaña y que esté seleccionada al abrir la app. Busca las tres fichas del PAN, la Ayuda Adicional de Medicare y la jubilación del Seguro Social. Abre los enlaces de las tres fichas y comprueba que llevan a las páginas oficiales.
+3. x**Prueba el formulario vacío.** Abre **Buscar beneficios** y pulsa el botón **Buscar beneficios** antes de llenar los campos. Deben aparecer mensajes para la edad, la ubicación y la situación económica. La sección **Comparación de requisitos** debe seguir oculta.
+4. x**Busca con 62 años en Puerto Rico.** Escribe `62`, elige **Puerto Rico** y **Prefiero no responder**. Pulsa **Buscar beneficios**. Debe aparecer «Datos de búsqueda recibidos» y, debajo del formulario, una tabla por programa con **Condición**, **Estado** y **Motivo**. La residencia debe decir **Coincide** para el PAN y **No coincide** para Medicare. La edad para jubilación debe decir **Coincide**.
+5. x**Revisa las tablas.** Intenta editar una celda. Su contenido debe permanecer igual. Comprueba que los ingresos y recursos del PAN y de Medicare, el derecho a Medicare Parte A o Parte B y el historial laboral para jubilación digan **Por verificar**. Abre el enlace a los requisitos oficiales que aparece debajo de cada tabla.
+6. x**Cambia de ubicación.** Conserva la edad en `62`, elige **Un estado de EE. UU. o Washington D. C.** y vuelve a buscar. La residencia del PAN debe decir **No coincide** y la de Medicare, **Coincide**. Repite con **Otro territorio de EE. UU.** y con **Fuera de EE. UU.**. En ambos casos, las dos condiciones de residencia deben decir **No coincide**.
+7. x**Cambia la edad y la situación económica.** Busca con `61`, `62` y `63` años. Pulsa **Buscar beneficios** después de cada cambio. La edad para jubilación debe decir **No coincide** a los 61 y **Coincide** a los 62 y 63. Luego prueba **Me cuesta cubrir gastos básicos** y **Me alcanza para cubrir gastos básicos**, enviando el formulario cada vez. Los ingresos y recursos deben seguir como **Por verificar**.
+8. x**Cambia de pestaña con una comparación visible.** Abre **Catálogo de beneficios** y vuelve a **Buscar beneficios** sin recargar la página. Debes ver la misma comparación.
+9. x**Prueba edades inválidas.** Después de una búsqueda válida, escribe `-1` y pulsa **Buscar beneficios**. Debe aparecer «La edad debe ser un número entero igual o mayor que cero» y las tablas anteriores deben desaparecer. Repite con `62.5` y comprueba que aparece el mismo error. Vuelve al catálogo y confirma que siguen las tres fichas.
+10. x**Prueba con una ventana estrecha.** Reduce el ancho del navegador. Abre las dos pestañas y haz otra búsqueda válida. Comprueba que puedes usar el formulario, leer las tres columnas de cada tabla y abrir los enlaces.
 
-**Pendientes.** Definir las reglas a partir del catálogo inicial.
+**Cambios realizados.** Se creó `requisitos.py` y se conectó la comparación al formulario de `app.py`. Cada condición devuelve un estado y un motivo, y cada programa incluye su fuente oficial. La comparación se guarda en la sesión tras un envío válido y se borra tras uno inválido. Para Ayuda Adicional se pudo evaluar todas las opciones actuales de ubicación porque su regla exige residir en uno de los 50 estados o Washington D. C. Los datos de ubicación ausentes o sin reconocer quedan por verificar.
+
+**Resultados de pruebas.** Pasó `py_compile`. Se contrastaron las reglas con [ADSEF](https://serviciosenlinea.adsef.pr.gov/programas/programa-asistencia-nutricional-pan), [Medicare](https://es.medicare.gov/basics/costs/help/drug-costs), el [manual de Ayuda Adicional del Seguro Social](https://secure.ssa.gov/apps10/poms.nsf/lnx/0603001020) y los [requisitos de jubilación del Seguro Social](https://www.ssa.gov/es/retirement/eligibility). El primer ensayo automatizado falló porque asignaba los nombres de los programas según un orden distinto al del catálogo. Se corrigió el ensayo para identificarlos por categoría. Pasaron los casos de ubicación, edades de 61, 62 y 63, edad ausente y requisitos pendientes. `AppTest` confirmó las tres opciones económicas, la conservación del catálogo y que un envío inválido limpia la comparación anterior.
+
+El 25 de noviembre de 2026 se volvió a comprobar la sintaxis de los tres archivos Python. Pasaron 20 combinaciones de edad y ubicación. AppTest confirmó que aparecen las tres fichas, que un envío válido guarda la comparación y que un envío con edad negativa la borra. La prueba manual en el navegador quedó pendiente.
+
+El 25 de noviembre de 2026, a petición del usuario, se añadieron en `app.py` tres tablas de solo lectura con `st.table`. Cada tabla muestra la condición, su estado y el motivo, y debajo incluye el enlace a los requisitos oficiales.
+
+`AppTest` verificó las siete filas y los tres enlaces, las búsquedas con 61, 62 y 63 años, las dos ubicaciones de las pruebas y el estado pendiente de ingresos y recursos. Un envío inválido ocultó las tablas y conservó el catálogo. El primer ensayo excedió el límite de tres segundos. El reintento pasó al precargar Pandas y PyArrow en el ensayo y usar un límite de diez segundos.
+
+Se organizó `app.py` con `st.tabs`. **Buscar beneficios** contiene el formulario y las tablas de solo lectura. **Catálogo de beneficios** contiene las tres fichas. El título y la introducción se muestran sobre las pestañas.
+
+Pasaron la comprobación de sintaxis y `AppTest`. La prueba confirmó el orden de las pestañas, las tres fichas y sus enlaces en el catálogo, y las tablas en la pestaña de búsqueda tras un envío válido. También confirmó que la comparación permanece al volver a ejecutar la app durante la sesión y se borra tras un envío inválido. El primer ensayo contó las descripciones como enlaces. Al contar únicamente los enlaces oficiales, pasó.
+
+Por solicitud del usuario, **Catálogo de beneficios** pasó a ser la primera pestaña. `AppTest` confirmó el nuevo orden, las tres fichas del catálogo y las tres tablas tras una búsqueda válida.
+
+El 25 de noviembre de 2026, el usuario confirmó que las pruebas manuales en el navegador pasaron y solicitó las instrucciones para registrar la tarea en Git.
+
+**Pendientes.** Ninguno para esta tarea.
 
 --------------------------------------------------
 

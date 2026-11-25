@@ -112,6 +112,7 @@ Después de completar cada tarea:
   1. Tarea y estado: Indica el nombre de la tarea y su estado: pendiente, en curso, completada o bloqueada.
   2. Plan de trabajo: Describe brevemente qué se realizará y cuál es su objetivo.
   3. Plan de pruebas: Especifica cómo se comprobará el funcionamiento y cuáles son los resultados esperados.
+     Importante: dame las pruebas en forma de lista numerada detalladas, simples, paso a paso y a nivel de grado 6
   4. Cambios realizados: Registra los archivos modificados y las decisiones importantes.
   5. Resultados de pruebas: Documenta las pruebas ejecutadas, sus resultados y las verificaciones pendientes.
   6. Pendientes: Identifica errores, dudas o trabajos que faltan por completar.
