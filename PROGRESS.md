@@ -100,14 +100,24 @@ El 25 de noviembre de 2026, el usuario confirmó que las pruebas manuales en el 
 
 --------------------------------------------------
 
-## Tarea 5. Presentación de resultados — pendiente
+## Tarea 5. Presentación de resultados — completada
 
-**Plan de trabajo.** Mostrar los posibles beneficios, sus enlaces oficiales, los documentos necesarios y los requisitos pendientes de verificar.
+**Plan de trabajo.** Añadir un resumen de posibles beneficios en **Buscar beneficios**, entre el formulario y las tablas de comparación. Usar los estados que ya devuelve `requisitos.py`. Incluir un programa si ninguna condición evaluada figura como «No coincide». En cada resultado, mostrar el nombre del programa, las condiciones pendientes, los documentos que indique la agencia y un enlace oficial para continuar. Explicar que la agencia confirma la elegibilidad. Si ninguna opción aparece, mostrar un mensaje que indique que la búsqueda no encontró posibles beneficios con esos datos. Consultar las fuentes oficiales de los tres programas antes de añadir en `catalogo.py` las indicaciones sobre documentos. Si la lista depende del caso o la agencia no publica una lista, indicarlo y enlazar sus instrucciones. Leer esos datos del catálogo en `app.py` y usar la comparación guardada para actualizar el resumen tras cada envío.
 
-**Plan de pruebas.** Completar la búsqueda de principio a fin y revisar casos con y sin resultados en una ventana ancha y en una estrecha.
+**Plan de pruebas.**
 
-**Cambios realizados.** Ninguno.
+1. xAbre la app. Revisa que el catálogo siga en la primera pestaña con sus tres fichas. Abre **Buscar beneficios**. El resumen debe aparecer al enviar una búsqueda válida.
+2. xBusca con **62 años**, **Puerto Rico** y **Prefiero no responder**. El resumen debe mostrar el PAN y la jubilación del Seguro Social. Debajo deben aparecer las tablas de comparación.
+3. xBusca con **61 años** y **Un estado de EE. UU. o Washington D. C.**. El resumen debe mostrar solo la Ayuda Adicional de Medicare. Luego cambia la ubicación a **Otro territorio de EE. UU.** y vuelve a buscar. Debe aparecer el mensaje de búsqueda sin posibles beneficios.
+4. xRevisa las condiciones pendientes y los documentos que aparecen en cada resultado. Abre el enlace oficial y comprueba que la agencia respalda la información publicada en la app.
+5. xDespués de una búsqueda válida, escribe `-1` y vuelve a buscar. Debe aparecer el mensaje de edad inválida y deben desaparecer el resumen y las tablas anteriores.
+6. xReduce el ancho de la ventana y repite una búsqueda válida. Comprueba que puedes leer los resultados y abrir los enlaces. Cambia al catálogo y vuelve a la búsqueda para comprobar que el resumen sigue visible.
+7. Ejecutar una prueba automatizada con `AppTest` para verificar los casos con varios resultados, un resultado, sin resultados y el borrado tras un envío inválido.
 
-**Resultados de pruebas.** Pendientes.
+**Cambios realizados.** El usuario aprobó el plan el 25 de noviembre de 2026. `app.py` muestra los posibles beneficios encima de las tablas, con los requisitos pendientes y la guía de documentos de cada programa. `catalogo.py` guarda las indicaciones y enlaces de [ADSEF para el PAN](https://serviciosenlinea.adsef.pr.gov/programas/programa-asistencia-nutricional-pan), [Seguro Social para Ayuda Adicional](https://www.ssa.gov/medicare/part-d-extra-help) y [Seguro Social para jubilación](https://www.ssa.gov/espanol/beneficios/jubilacion/planificador/solicitar5.html).
 
-**Pendientes.** Definir el formato final de los resultados.
+**Resultados de pruebas.** Pasaron la comprobación de sintaxis y `git diff --check`. `AppTest` confirmó que el catálogo aparece primero, que el resumen muestra dos, uno o cero programas según los datos de las pruebas 2 y 3, que los requisitos pendientes y los enlaces aparecen en cada resultado, y que un envío inválido limpia el resumen y las tablas.
+
+El 25 de noviembre de 2026, el usuario confirmó que las pruebas manuales de la tarea 5 pasaron en el navegador y solicitó las instrucciones para registrar la tarea en Git.
+
+**Pendientes.** Ninguno para esta tarea.

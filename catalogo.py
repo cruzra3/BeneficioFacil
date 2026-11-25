@@ -3,13 +3,16 @@ import sqlite3
 from contextlib import closing
 
 
-# Cada fila contiene el nombre, la categoría, la descripción, el alcance y el enlace oficial.
+# Cada fila reúne la ficha del programa y la guía oficial sobre sus documentos.
 PROGRAMAS = (
     (
         "Programa de Asistencia Nutricional (PAN)",
         "Alimentación",
         "Ayuda a hogares con ingresos limitados a comprar alimentos elegibles.",
         "Puerto Rico.",
+        "https://serviciosenlinea.adsef.pr.gov/programas/programa-asistencia-nutricional-pan",
+        "Según tu caso, ADSEF puede pedir identificación con foto, prueba de domicilio "
+        "y comprobantes de ingresos y recursos. Consulta la lista completa.",
         "https://serviciosenlinea.adsef.pr.gov/programas/programa-asistencia-nutricional-pan",
     ),
     (
@@ -20,6 +23,10 @@ PROGRAMAS = (
         "Medicare excluye Puerto Rico, las Islas Vírgenes de EE. UU., Guam, "
         "las Islas Marianas del Norte y Samoa Americana.",
         "https://es.medicare.gov/basics/costs/help/drug-costs",
+        "Para preparar la solicitud, el Seguro Social recomienda reunir estados bancarios, "
+        "declaraciones de impuestos y datos de cuentas de retiro y pensiones. "
+        "Incluye los de tu cónyuge si corresponde.",
+        "https://www.ssa.gov/medicare/part-d-extra-help",
     ),
     (
         "Beneficios por jubilación del Seguro Social",
@@ -28,6 +35,10 @@ PROGRAMAS = (
         "de edad y de trabajo cubierto por el Seguro Social.",
         None,
         "https://www.ssa.gov/es/retirement",
+        "Según tu caso, el Seguro Social puede pedir una prueba de edad, un registro de tu "
+        "número de Seguro Social y el W-2 o la declaración de trabajo por cuenta propia "
+        "del año anterior. Consulta la lista completa.",
+        "https://www.ssa.gov/espanol/beneficios/jubilacion/planificador/solicitar5.html",
     ),
 )
 
@@ -43,20 +54,23 @@ def cargar_catalogo():
                 categoria TEXT NOT NULL,
                 descripcion TEXT NOT NULL,
                 alcance TEXT,
-                enlace TEXT NOT NULL
+                enlace TEXT NOT NULL,
+                documentos TEXT NOT NULL,
+                enlace_documentos TEXT NOT NULL
             )
             """
         )
 
         # Los signos de interrogación indican dónde SQLite coloca los valores de cada fila.
         conexion.executemany(
-            "INSERT INTO programas (nombre, categoria, descripcion, alcance, enlace) "
-            "VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO programas "
+            "(nombre, categoria, descripcion, alcance, enlace, documentos, enlace_documentos) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
             PROGRAMAS,
         )
 
         # Leemos las filas por categoría para que la pantalla siempre use el mismo orden.
         return conexion.execute(
-            "SELECT nombre, categoria, descripcion, alcance, enlace "
+            "SELECT nombre, categoria, descripcion, alcance, enlace, documentos, enlace_documentos "
             "FROM programas ORDER BY categoria, nombre"
         ).fetchall()

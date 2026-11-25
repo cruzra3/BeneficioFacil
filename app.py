@@ -20,6 +20,9 @@ st.write(
 # Ponemos el catálogo primero para mostrarlo al abrir la aplicación.
 pestana_catalogo, pestana_busqueda = st.tabs(["Catálogo de beneficios", "Buscar beneficios"])
 
+# Leemos el catálogo una vez para usar sus fichas en ambas pestañas.
+programas = cargar_catalogo()
+
 with pestana_busqueda:
     # Agrupamos los campos para revisar sus valores cuando se pulse el botón.
     st.header("Formulario de búsqueda")
@@ -79,9 +82,30 @@ with pestana_busqueda:
             st.session_state.datos_busqueda = datos_busqueda
             st.success("Datos de búsqueda recibidos.")
 
-    # Mostramos la comparación guardada en tablas de solo lectura.
+    # Usamos la última comparación válida para elegir los posibles beneficios.
     comparacion = st.session_state.get("comparacion_requisitos")
     if comparacion:
+        st.header("Posibles beneficios")
+        posibles = []
+        for programa in programas:
+            condiciones = comparacion[programa["nombre"]]["condiciones"]
+            if all(condicion["estado"] != "no_coincide" for condicion in condiciones):
+                posibles.append((programa, condiciones))
+
+        # Explicamos qué falta revisar y enlazamos la guía de cada agencia.
+        if posibles:
+            st.write("La agencia de cada programa confirma si cumples los requisitos.")
+            for programa, condiciones in posibles:
+                st.subheader(programa["nombre"])
+                for condicion in condiciones:
+                    if condicion["estado"] == "por_verificar":
+                        st.markdown(f"- **Por verificar.** {condicion['condicion']}")
+                st.write(programa["documentos"])
+                st.markdown(f"[Consultar la guía oficial de documentos]({programa['enlace_documentos']})")
+        else:
+            st.info("La búsqueda no encontró posibles beneficios con estos datos.")
+
+        # Mostramos las condiciones de todos los programas en tablas de solo lectura.
         st.header("Comparación de requisitos")
         nombres_estados = {
             "coincide": "Coincide",
@@ -106,7 +130,7 @@ with pestana_busqueda:
 with pestana_catalogo:
     # Mostramos cada programa con su descripción y un enlace a la agencia responsable.
     st.header("Catálogo de beneficios")
-    for programa in cargar_catalogo():
+    for programa in programas:
         st.subheader(programa["nombre"])
         st.caption(programa["categoria"])
         st.write(programa["descripcion"])
